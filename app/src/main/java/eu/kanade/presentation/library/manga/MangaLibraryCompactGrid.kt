@@ -8,11 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.util.fastAny
 import eu.kanade.presentation.library.components.DownloadsBadge
 import eu.kanade.presentation.library.components.EntryCompactGridItem
-import eu.kanade.presentation.library.components.FolderBadge
-import eu.kanade.presentation.library.components.FolderCover
 import eu.kanade.presentation.library.components.LanguageBadge
 import eu.kanade.presentation.library.components.LazyLibraryGrid
 import eu.kanade.presentation.library.components.PinnedBadge
+import eu.kanade.presentation.library.components.SeriesBadge
 import eu.kanade.presentation.library.components.UnviewedBadge
 import eu.kanade.presentation.library.components.globalSearchItem
 import eu.kanade.tachiyomi.ui.library.manga.MangaLibraryItem
@@ -29,8 +28,6 @@ internal fun MangaLibraryCompactGrid(
     onClick: (LibraryManga) -> Unit,
     onLongClick: (LibraryManga) -> Unit,
     onClickContinueReading: ((LibraryManga) -> Unit)?,
-    onOpenFolder: (String?) -> Unit,
-    onFolderLongClick: (String?) -> Unit,
     searchQuery: String?,
     onGlobalSearchClicked: () -> Unit,
 ) {
@@ -45,23 +42,6 @@ internal fun MangaLibraryCompactGrid(
             items = items,
             contentType = { "manga_library_compact_grid_item" },
         ) { libraryItem ->
-            if (libraryItem.isFolder) {
-                EntryCompactGridItem(
-                    title = libraryItem.seriesName.orEmpty().takeIf { showTitle },
-                    coverData = libraryItem.folderPreviewCovers.firstOrNull() ?: "",
-                    coverContent = {
-                        FolderCover(
-                            coverPath = libraryItem.seriesCoverPath,
-                            previewCovers = libraryItem.folderPreviewCovers,
-                            modifier = Modifier.matchParentSize(),
-                        )
-                    },
-                    coverBadgeEnd = { FolderBadge(count = libraryItem.seriesMemberCount) },
-                    onLongClick = { onFolderLongClick(libraryItem.seriesName) },
-                    onClick = { onOpenFolder(libraryItem.seriesName) },
-                )
-                return@items
-            }
             val manga = libraryItem.libraryManga.manga
             EntryCompactGridItem(
                 isSelected = selection.fastAny { it.id == libraryItem.libraryManga.id },
@@ -79,6 +59,11 @@ internal fun MangaLibraryCompactGrid(
                 },
                 coverBadgeEnd = {
                     PinnedBadge(pinned = libraryItem.isPinned)
+                    SeriesBadge(
+                        seriesName = libraryItem.seriesName,
+                        count = libraryItem.seriesMemberCount,
+                        expanded = libraryItem.seriesExpanded,
+                    )
                     LanguageBadge(
                         isLocal = libraryItem.isLocal,
                         sourceLanguage = libraryItem.sourceLanguage,

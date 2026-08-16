@@ -161,19 +161,6 @@ class LibraryPreferences(
     fun filterTrackedManga(id: Int) =
         preferenceStore.getEnum("pref_filter_library_tracked_${id}_v2", TriState.DISABLED)
 
-    // Tag/genre library filter: entries must have ALL "include" tags and NONE of the "exclude" tags.
-    fun filterGenresIncludeAnime() =
-        preferenceStore.getStringSet("pref_filter_animelib_genres_include", emptySet())
-
-    fun filterGenresExcludeAnime() =
-        preferenceStore.getStringSet("pref_filter_animelib_genres_exclude", emptySet())
-
-    fun filterGenresIncludeManga() =
-        preferenceStore.getStringSet("pref_filter_library_genres_include", emptySet())
-
-    fun filterGenresExcludeManga() =
-        preferenceStore.getStringSet("pref_filter_library_genres_exclude", emptySet())
-
     // Mixture Update Count
 
     fun newMangaUpdatesCount() = preferenceStore.getInt("library_unread_updates_count", 0)
@@ -194,14 +181,6 @@ class LibraryPreferences(
     // Custom series groupings. Each element encodes one entry's membership as "<id><seriesName>".
     fun seriesGroupingsAnime() = preferenceStore.getStringSet("library_series_anime", emptySet())
     fun seriesGroupingsManga() = preferenceStore.getStringSet("library_series_manga", emptySet())
-
-    // Custom cover per series group. Each element encodes one group as "<fileName>|<seriesName>".
-    fun seriesCoversAnime() = preferenceStore.getStringSet("library_series_covers_anime", emptySet())
-    fun seriesCoversManga() = preferenceStore.getStringSet("library_series_covers_manga", emptySet())
-
-    // Automatic library grouping mode (0 = none/categories, see LibraryGroupMode ordinal).
-    fun libraryGroupModeAnime() = preferenceStore.getInt("library_group_mode_anime", 0)
-    fun libraryGroupModeManga() = preferenceStore.getInt("library_group_mode_manga", 0)
 
     fun animeUpdateCategories() =
         preferenceStore.getStringSet(LIBRARY_UPDATE_ANIME_CATEGORIES_PREF_KEY, emptySet())

@@ -14,10 +14,8 @@ import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderSettingsScreenModel
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
-import eu.kanade.tachiyomi.ui.reader.viewer.text.TextViewer
 import eu.kanade.tachiyomi.ui.reader.viewer.webtoon.WebtoonViewer
 import tachiyomi.i18n.MR
-import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.presentation.core.components.CheckboxItem
 import tachiyomi.presentation.core.components.HeadingItem
 import tachiyomi.presentation.core.components.SettingsChipRow
@@ -28,13 +26,6 @@ import java.text.NumberFormat
 
 @Composable
 internal fun ColumnScope.ReadingModePage(screenModel: ReaderSettingsScreenModel) {
-    val viewer by screenModel.viewerFlow.collectAsState()
-    // Novels use a dedicated text viewer; the image reading-mode/orientation options don't apply.
-    if (viewer is TextViewer) {
-        TextViewerSettings(screenModel)
-        return
-    }
-
     HeadingItem(MR.strings.pref_category_for_this_series)
     val manga by screenModel.mangaFlow.collectAsState()
 
@@ -68,64 +59,12 @@ internal fun ColumnScope.ReadingModePage(screenModel: ReaderSettingsScreenModel)
         }
     }
 
+    val viewer by screenModel.viewerFlow.collectAsState()
     if (viewer is WebtoonViewer) {
         WebtoonViewerSettings(screenModel)
     } else {
         PagerViewerSettings(screenModel)
     }
-}
-
-@Composable
-private fun ColumnScope.TextViewerSettings(screenModel: ReaderSettingsScreenModel) {
-    val numberFormat = remember { NumberFormat.getPercentInstance() }
-
-    HeadingItem(AYMR.strings.novel_viewer)
-
-    val textScale by screenModel.preferences.novelTextScale().collectAsState()
-    SliderItem(
-        value = textScale,
-        valueRange = 50..300,
-        label = stringResource(AYMR.strings.pref_novel_text_size),
-        valueText = numberFormat.format(textScale / 100f),
-        onChange = { screenModel.preferences.novelTextScale().set(it) },
-        pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-    )
-
-    val fontFamily by screenModel.preferences.novelFontFamily().collectAsState()
-    SettingsChipRow(AYMR.strings.pref_novel_font) {
-        listOf("Serif", "Sans", "Mono").forEachIndexed { index, label ->
-            FilterChip(
-                selected = fontFamily == index,
-                onClick = { screenModel.preferences.novelFontFamily().set(index) },
-                label = { Text(label) },
-            )
-        }
-    }
-
-    val lineHeight by screenModel.preferences.novelLineHeight().collectAsState()
-    SliderItem(
-        value = lineHeight,
-        valueRange = 100..250,
-        label = stringResource(AYMR.strings.pref_novel_line_height),
-        valueText = numberFormat.format(lineHeight / 100f),
-        onChange = { screenModel.preferences.novelLineHeight().set(it) },
-        pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-    )
-
-    val margin by screenModel.preferences.novelMargin().collectAsState()
-    SliderItem(
-        value = margin,
-        valueRange = 0..64,
-        label = stringResource(AYMR.strings.pref_novel_margin),
-        valueText = "$margin",
-        onChange = { screenModel.preferences.novelMargin().set(it) },
-        pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-    )
-
-    CheckboxItem(
-        label = stringResource(AYMR.strings.pref_novel_justify),
-        pref = screenModel.preferences.novelJustify(),
-    )
 }
 
 @Composable
@@ -228,18 +167,6 @@ private fun ColumnScope.WebtoonViewerSettings(screenModel: ReaderSettingsScreenM
         valueText = numberFormat.format(webtoonSidePadding / 100f),
         onChange = {
             screenModel.preferences.webtoonSidePadding().set(it)
-        },
-        pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-    )
-
-    val autoScrollSpeed by screenModel.preferences.webtoonAutoScrollSpeed().collectAsState()
-    SliderItem(
-        value = autoScrollSpeed,
-        valueRange = 1..10,
-        label = stringResource(AYMR.strings.pref_auto_scroll_speed),
-        valueText = "$autoScrollSpeed",
-        onChange = {
-            screenModel.preferences.webtoonAutoScrollSpeed().set(it)
         },
         pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
     )

@@ -2,8 +2,6 @@ package eu.kanade.domain.ui
 
 import eu.kanade.domain.ui.model.AppIcon
 import eu.kanade.domain.ui.model.AppTheme
-import eu.kanade.domain.ui.model.HomeTabsMode
-import eu.kanade.domain.ui.model.NavBarLabelMode
 import eu.kanade.domain.ui.model.NavTab
 import eu.kanade.domain.ui.model.StartScreen
 import eu.kanade.domain.ui.model.TabletUiMode
@@ -43,16 +41,12 @@ class UiPreferences(
 
     fun bottomNavTabs() = preferenceStore.getStringSet("bottom_nav_tabs", NavTab.DEFAULT)
 
-    // Which Manga/Anime sub-tabs are shown (and the default) in Updates/History/Browse.
-    fun homeTabsMode() = preferenceStore.getEnum("home_tabs_mode", HomeTabsMode.ANIME_FIRST)
-
     // Order of the bottom nav tabs, as a comma-separated list of NavTab prefKeys. Empty = enum order.
     fun bottomNavOrder() = preferenceStore.getString("bottom_nav_order", "")
 
     fun bottomNavFloating() = preferenceStore.getBoolean("pref_bottom_nav_floating", true)
 
-    // How the nav bar shows tab labels: hidden, beside the selected icon (pill), or below every icon.
-    fun bottomNavLabelMode() = preferenceStore.getEnum("pref_bottom_nav_label_mode", NavBarLabelMode.HIDDEN)
+    fun bottomNavHideLabels() = preferenceStore.getBoolean("pref_bottom_nav_hide_labels", true)
 
     // Opacity of the floating nav bar, as a percentage (0 = fully translucent, 100 = solid).
     fun bottomNavFloatingAlpha() = preferenceStore.getInt("pref_bottom_nav_floating_alpha", 81)

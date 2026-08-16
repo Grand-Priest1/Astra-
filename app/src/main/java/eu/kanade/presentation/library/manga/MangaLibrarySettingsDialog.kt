@@ -19,11 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import eu.kanade.presentation.components.TabbedDialog
 import eu.kanade.presentation.components.TabbedDialogPaddings
-import eu.kanade.presentation.library.components.GenreFilterSection
-import eu.kanade.tachiyomi.ui.library.LibraryGroupMode
 import eu.kanade.tachiyomi.ui.library.manga.MangaLibrarySettingsScreenModel
 import eu.kanade.tachiyomi.util.system.isReleaseBuildType
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.domain.category.model.Category
@@ -36,7 +33,6 @@ import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.presentation.core.components.BaseSortItem
 import tachiyomi.presentation.core.components.CheckboxItem
 import tachiyomi.presentation.core.components.HeadingItem
-import tachiyomi.presentation.core.components.RadioItem
 import tachiyomi.presentation.core.components.SettingsChipRow
 import tachiyomi.presentation.core.components.SliderItem
 import tachiyomi.presentation.core.components.SortItem
@@ -49,7 +45,6 @@ fun MangaLibrarySettingsDialog(
     onDismissRequest: () -> Unit,
     screenModel: MangaLibrarySettingsScreenModel,
     category: Category?,
-    genres: ImmutableList<String>,
 ) {
     TabbedDialog(
         onDismissRequest = onDismissRequest,
@@ -57,7 +52,6 @@ fun MangaLibrarySettingsDialog(
             stringResource(MR.strings.action_filter),
             stringResource(MR.strings.action_sort),
             stringResource(MR.strings.action_display),
-            stringResource(MR.strings.action_group),
         ),
     ) { page ->
         Column(
@@ -68,7 +62,6 @@ fun MangaLibrarySettingsDialog(
             when (page) {
                 0 -> FilterPage(
                     screenModel = screenModel,
-                    genres = genres,
                 )
                 1 -> SortPage(
                     category = category,
@@ -77,40 +70,14 @@ fun MangaLibrarySettingsDialog(
                 2 -> DisplayPage(
                     screenModel = screenModel,
                 )
-                3 -> GroupPage(
-                    screenModel = screenModel,
-                )
             }
         }
     }
 }
 
 @Composable
-private fun ColumnScope.GroupPage(
-    screenModel: MangaLibrarySettingsScreenModel,
-) {
-    val groupMode by screenModel.libraryPreferences.libraryGroupModeManga().collectAsState()
-    val modes = listOf(
-        LibraryGroupMode.NONE to stringResource(MR.strings.group_by_none),
-        LibraryGroupMode.BY_SOURCE to stringResource(MR.strings.group_by_source),
-        LibraryGroupMode.BY_STATUS to stringResource(MR.strings.group_by_status),
-        LibraryGroupMode.BY_LANGUAGE to stringResource(MR.strings.group_by_language),
-        LibraryGroupMode.BY_GENRE to stringResource(MR.strings.group_by_genre),
-        LibraryGroupMode.BY_TRACK_STATUS to stringResource(MR.strings.group_by_track_status),
-    )
-    modes.forEach { (mode, label) ->
-        RadioItem(
-            label = label,
-            selected = groupMode == mode.ordinal,
-            onClick = { screenModel.libraryPreferences.libraryGroupModeManga().set(mode.ordinal) },
-        )
-    }
-}
-
-@Composable
 private fun ColumnScope.FilterPage(
     screenModel: MangaLibrarySettingsScreenModel,
-    genres: ImmutableList<String>,
 ) {
     val filterDownloaded by screenModel.libraryPreferences.filterDownloadedManga().collectAsState()
     val downloadedOnly by screenModel.preferences.downloadedOnly().collectAsState()
@@ -191,16 +158,6 @@ private fun ColumnScope.FilterPage(
             }
         }
     }
-
-    val includedGenres by screenModel.libraryPreferences.filterGenresIncludeManga().collectAsState()
-    val excludedGenres by screenModel.libraryPreferences.filterGenresExcludeManga().collectAsState()
-    GenreFilterSection(
-        genres = genres,
-        includedGenres = includedGenres,
-        excludedGenres = excludedGenres,
-        onGenreClick = screenModel::cycleGenreFilter,
-        onClear = screenModel::clearGenreFilters,
-    )
 }
 
 @Composable

@@ -42,8 +42,6 @@ fun AnimeLibraryPager(
     onClickAnime: (LibraryAnime) -> Unit,
     onLongClickAnime: (LibraryAnime) -> Unit,
     onClickContinueWatching: ((LibraryAnime) -> Unit)?,
-    onOpenFolder: (String?) -> Unit,
-    onFolderLongClick: (String?) -> Unit,
 ) {
     BoxWithConstraints {
         val density = LocalDensity.current
@@ -85,8 +83,6 @@ fun AnimeLibraryPager(
                         selection = selectedAnime,
                         onClick = onClickAnime,
                         onClickContinueWatching = onClickContinueWatching,
-                        onOpenFolder = onOpenFolder,
-                        onFolderLongClick = onFolderLongClick,
                         onLongClick = onLongClickAnime,
                         searchQuery = searchQuery,
                         onGlobalSearchClicked = onGlobalSearchClicked,
@@ -102,8 +98,6 @@ fun AnimeLibraryPager(
                         onClick = onClickAnime,
                         onLongClick = onLongClickAnime,
                         onClickContinueWatching = onClickContinueWatching,
-                        onOpenFolder = onOpenFolder,
-                        onFolderLongClick = onFolderLongClick,
                         searchQuery = searchQuery,
                         onGlobalSearchClicked = onGlobalSearchClicked,
                     )
@@ -120,8 +114,6 @@ fun AnimeLibraryPager(
                         selection = selectedAnime,
                         onClick = onClickAnime,
                         onClickContinueWatching = onClickContinueWatching,
-                        onOpenFolder = onOpenFolder,
-                        onFolderLongClick = onFolderLongClick,
                         onLongClick = onLongClickAnime,
                         searchQuery = searchQuery,
                         onGlobalSearchClicked = onGlobalSearchClicked,
